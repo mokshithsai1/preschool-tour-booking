@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Preschool Centre Tour Booking</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Dynamic Animated Background */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            margin: 0;
+            color: #334155;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Centered Header */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* Icon Styling */
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        label i {
+            margin-right: 8px;
+            color: #e73c7e; /* Matches dynamic theme */
+            width: 18px;
+            text-align: center;
+        }
+
+        input, select {
+            padding: 14px 18px;
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            background-color: white;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #23a6d5;
+            box-shadow: 0 0 0 4px rgba(35, 166, 213, 0.15);
+        }
+
+        /* Themed Button */
+        button {
+            background: linear-gradient(to right, #e73c7e, #ee7752);
+            color: white;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 60, 126, 0.4);
+            filter: brightness(1.1);
+        }
+
+        button i {
+            margin-left: 10px;
+        }
+
+        /* Success Box */
+        .confirm {
+            display: none;
+            margin-top: 35px;
+            padding: 30px;
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confirm h2 {
+            margin-top: 0;
+            color: #15803d;
+            font-size: 1.5rem;
+        }
+
+        @media(max-width:700px){
+            .grid { grid-template-columns: 1fr; }
+            .card { padding: 30px 20px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <header>
+            <h1><i class="fa-solid fa-school"></i> Centre Tour Booking</h1>
+            <p class="subtitle">Join us to explore our learning environment.</p>
+        </header>
+
+        <div class="grid">
+            <div>
+                <label><i class="fa-solid fa-user"></i>Parent Name</label>
+                <input id="name" placeholder="John Doe">
+            </div>
+            <div>
+                <label><i class="fa-solid fa-child"></i>Child Name</label>
+                <input id="child" placeholder="Sarah Doe">
+            </div>
+            <div>
+                <label><i class="fa-solid fa-envelope"></i>Email</label>
+                <input id="email" type="email" placeholder="hello@example.com">
+            </div>
+            <div>
+                <label><i class="fa-solid fa-phone"></i>Phone</label>
+                <input id="phone" placeholder="+1 (555) 000-0000">
+            </div>
+            <div>
+                <label><i class="fa-solid fa-calendar-days"></i>Select Date</label>
+                <input id="date" type="date">
+            </div>
+            <div>
+                <label><i class="fa-solid fa-clock"></i>Select Time</label>
+                <select id="time">
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>02:00 PM</option>
+                    <option>04:00 PM</option>
+                </select>
+            </div>
+        </div>
+        
+        <button onclick="book()">
+            Confirm Booking <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+        <div class="confirm" id="confirm"></div>
+    </div>
+</div>
+
+<script>
+function book(){
+    let n = document.getElementById('name').value;
+    let d = document.getElementById('date').value;
+    let t = document.getElementById('time').value;
+    
+    if(!n || !d){
+        alert('Please provide your name and choose a date.');
+        return;
+    }
+    
+    const confirmBox = document.getElementById('confirm');
+    confirmBox.style.display = 'block';
+    confirmBox.innerHTML = `
+        <h2><i class="fa-solid fa-circle-check"></i> Booking Confirmed!</h2>
+        <p>Wonderful news, <b>${n}</b>!</p>
+        <p>Your tour is scheduled for <b>${d}</b> at <b>${t}</b>.</p>
+        <p>Keep an eye on your inbox for a confirmation guide. See you soon!</p>
+    `;
+    
+    confirmBox.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
